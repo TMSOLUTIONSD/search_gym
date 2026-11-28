@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  esbuild: true
+  supabase: true
+  '@parcel/watcher': false
+  '@swc/core': false

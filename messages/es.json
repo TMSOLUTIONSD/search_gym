@@ -1,0 +1,17 @@
+{
+  "Meta": {
+    "title": "Search Gym · Ocupación de gimnasios",
+    "description": "Consulta lo llenas que están las zonas de tu gimnasio antes de ir."
+  },
+  "Header": {
+    "brand": "SEARCH GYM",
+    "city": "CARTAGENA",
+    "live": "En vivo",
+    "language": "Idioma",
+    "home": "Inicio"
+  },
+  "Home": {
+    "title": "Encuentra un gimnasio",
+    "skeletonNotice": "Esqueleto desplegado. Los gimnasios aparecerán aquí."
+  }
+}

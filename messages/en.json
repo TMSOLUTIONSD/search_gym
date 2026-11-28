@@ -1,0 +1,17 @@
+{
+  "Meta": {
+    "title": "Search Gym · Gym occupancy",
+    "description": "Check how busy each area of your gym is before you go."
+  },
+  "Header": {
+    "brand": "SEARCH GYM",
+    "city": "CARTAGENA",
+    "live": "Live",
+    "language": "Language",
+    "home": "Home"
+  },
+  "Home": {
+    "title": "Find a gym",
+    "skeletonNotice": "Skeleton deployed. Gyms will appear here."
+  }
+}

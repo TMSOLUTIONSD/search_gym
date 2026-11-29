@@ -14,7 +14,9 @@
     "seed:history": "tsx scripts/seed-history.ts",
     "db:push": "supabase db push --remote --include-seed",
     "db:seed-sql": "python3 scripts/generate-seed.py > supabase/seed.sql",
-    "create-source": "tsx scripts/create-source.ts"
+    "create-source": "tsx scripts/create-source.ts",
+    "create-admin": "tsx scripts/create-admin.ts",
+    "seed:assets": "tsx scripts/seed-assets.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

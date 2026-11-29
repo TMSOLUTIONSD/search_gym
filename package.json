@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "seed:history": "tsx scripts/seed-history.ts"
+    "seed:history": "tsx scripts/seed-history.ts",
+    "db:push": "supabase db push --remote --include-seed",
+    "db:seed-sql": "python3 scripts/generate-seed.py > supabase/seed.sql"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

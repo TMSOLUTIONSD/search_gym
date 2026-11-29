@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { ADMIN_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { getAdmin } from "@/lib/admin/auth";
@@ -11,8 +13,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/[locale]/a
   const t = await getTranslations("Admin");
   const th = await getTranslations("Header");
   const admin = await getAdmin();
+  const messages = pickMessages(await getMessages(), ADMIN_NAMESPACES);
   return (
-    <>
+    <NextIntlClientProvider messages={messages}>
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link href="/admin" className="leading-tight">
@@ -35,6 +38,6 @@ export default async function AdminLayout({ children }: LayoutProps<"/[locale]/a
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
-    </>
+    </NextIntlClientProvider>
   );
 }

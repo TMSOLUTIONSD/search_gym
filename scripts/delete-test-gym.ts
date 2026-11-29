@@ -11,11 +11,17 @@ async function main() {
   const db = scriptClient();
   const { data: gym } = await db.from("gyms").select("id").eq("slug", slug).maybeSingle();
   if (!gym) return console.log("nothing to delete");
-  const { data: files } = await db.storage.from("camera-references").list(gym.id);
-  if (files?.length) await db.storage.from("camera-references").remove(files.map((f) => `${gym.id}/${f.name}`));
+  // Paths from the cameras table (reliable) plus whatever the folder lists.
+  const { data: cams } = await db.from("cameras").select("reference_image_path").eq("gym_id", gym.id);
+  const { data: listed } = await db.storage.from("camera-references").list(gym.id);
+  const files = [...new Set([
+    ...(cams ?? []).map((c) => c.reference_image_path as string | null).filter((p): p is string => !!p),
+    ...(listed ?? []).map((f) => `${gym.id}/${f.name}`),
+  ])];
+  if (files.length) await db.storage.from("camera-references").remove(files);
   const { error } = await db.from("gyms").delete().eq("id", gym.id);
   if (error) throw error;
-  console.log(`deleted ${slug} (${files?.length ?? 0} image(s))`);
+  console.log(`deleted ${slug} (${files.length} image(s))`);
 }
 
 main().catch((e) => {

@@ -136,11 +136,15 @@ export async function setCameraImage(cameraId: string, path: string, width: numb
     .safeParse({ cameraId, path, width, height });
   if (!parsed.success) return { ok: false, error: "invalid" };
   const db = createAdminClient();
-  const { data: cam } = await db.from("cameras").select("gym_id").eq("id", cameraId).maybeSingle();
+  const { data: cam } = await db.from("cameras").select("gym_id, reference_image_path").eq("id", cameraId).maybeSingle();
   // The object must live under this camera's gym folder.
   if (!cam || !path.startsWith(`${cam.gym_id}/`)) return { ok: false, error: "invalid" };
   const { error } = await db.from("cameras").update({ reference_image_path: path, width, height }).eq("id", cameraId);
   if (error) return { ok: false, error: "generic" };
+  // Remove the replaced image so private storage does not accumulate files.
+  if (cam.reference_image_path && cam.reference_image_path !== path) {
+    await db.storage.from("camera-references").remove([cam.reference_image_path]);
+  }
   refresh();
   return { ok: true };
 }

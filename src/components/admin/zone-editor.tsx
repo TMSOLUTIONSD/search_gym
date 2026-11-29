@@ -38,14 +38,19 @@ export function ZoneEditor({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverOverlaps, setServerOverlaps] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  // Saved copies, shown until the refreshed server data includes them.
+  const [saved, setSaved] = useState<Record<string, AdminZone>>({});
   const [pending, start] = useTransition();
 
   const W = camera.width;
   const H = camera.height;
-  const onCamera = zones.filter((z) => z.camera_id === camera.id);
-  const current: Draft | null = selected
-    ? drafts[selected] ?? (selected !== NEW ? toDraft(zones.find((z) => z.id === selected)!) : null)
-    : null;
+  const allZones = [
+    ...zones.map((z) => (saved[z.id] && saved[z.id] !== z ? { ...z, ...saved[z.id] } : z)),
+    ...Object.values(saved).filter((s) => !zones.some((z) => z.id === s.id)),
+  ];
+  const onCamera = allZones.filter((z) => z.camera_id === camera.id);
+  const fromProps = selected ? allZones.find((z) => z.id === selected) : undefined;
+  const current: Draft | null = selected ? drafts[selected] ?? (fromProps ? toDraft(fromProps) : null) : null;
   const dirty = !!(selected && drafts[selected]);
 
   const update = (patch: Partial<Draft>) => {
@@ -55,7 +60,7 @@ export function ZoneEditor({
   };
 
   const startNew = () => {
-    const maxOrder = Math.max(0, ...zones.map((z) => z.sort_order));
+    const maxOrder = Math.max(0, ...allZones.map((z) => z.sort_order));
     setDrafts((d) => ({
       ...d,
       [NEW]: {
@@ -98,6 +103,7 @@ export function ZoneEditor({
       void _drawing;
       const res = await saveZone({ ...rest, kind: rest.kind as ZoneInput["kind"], id: selected === NEW ? undefined : id ?? selected ?? undefined });
       if (res.ok) {
+        setSaved((m) => ({ ...m, [res.id]: { ...rest, id: res.id } as AdminZone }));
         setDrafts((d) => {
           const next = { ...d };
           delete next[selected!];
@@ -128,7 +134,14 @@ export function ZoneEditor({
     if (!window.confirm(t("zones.confirmDelete", { name: current.name }))) return;
     start(async () => {
       const res = await deleteZone(selected);
-      if (res.ok) setSelected(null);
+      if (res.ok) {
+        setSaved((m) => {
+          const next = { ...m };
+          delete next[selected];
+          return next;
+        });
+        setSelected(null);
+      }
       else setStatus("error");
     });
   };

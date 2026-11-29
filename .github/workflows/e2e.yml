@@ -1,0 +1,25 @@
+name: E2E smoke
+# Runs the Playwright smoke test against a deployment (manual trigger).
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Deployment URL"
+        required: true
+        default: "https://search-gym.vercel.app"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          E2E_BASE_URL: ${{ inputs.base_url }}

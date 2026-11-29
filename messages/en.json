@@ -125,5 +125,25 @@
     "distance": "{distance} away",
     "error": "Could not refresh the list.",
     "favorite": "Favourite"
+  },
+  "Peak": {
+    "title": "Peak hours",
+    "subtitle": "Average occupancy per hour over the last 4 weeks",
+    "area": "Area",
+    "wholeGym": "Whole gym",
+    "day": "Day",
+    "today": "Today",
+    "now": "Now",
+    "quiet": "It's usually quieter between {from} and {to}.",
+    "noData": "Not enough data for this day yet.",
+    "closed": "The gym is closed on this day.",
+    "tooltip": "{value} on average",
+    "tableToggle": "Show data as a table",
+    "hourCol": "Hour",
+    "avgCol": "Average occupancy",
+    "chartLabel": "Average occupancy per hour: {series}, {day}",
+    "threshold": "{value}",
+    "loading": "Loading peak hours…",
+    "currentHour": "current hour"
   }
 }

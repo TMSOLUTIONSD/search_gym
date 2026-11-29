@@ -125,5 +125,25 @@
     "distance": "a {distance}",
     "error": "No se pudo actualizar la lista.",
     "favorite": "Favorito"
+  },
+  "Peak": {
+    "title": "Horas punta",
+    "subtitle": "Ocupación media por hora en las últimas 4 semanas",
+    "area": "Zona",
+    "wholeGym": "Todo el gimnasio",
+    "day": "Día",
+    "today": "Hoy",
+    "now": "Ahora",
+    "quiet": "Suele estar más tranquilo entre las {from} y las {to}.",
+    "noData": "Aún no hay datos suficientes para este día.",
+    "closed": "El gimnasio cierra este día.",
+    "tooltip": "{value} de media",
+    "tableToggle": "Ver datos en tabla",
+    "hourCol": "Hora",
+    "avgCol": "Ocupación media",
+    "chartLabel": "Ocupación media por hora: {series}, {day}",
+    "threshold": "{value}",
+    "loading": "Cargando horas punta…",
+    "currentHour": "hora actual"
   }
 }

@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   computeGymStatus,
   DEFAULT_THRESHOLDS,
+  levelWithHysteresis,
   zoneDisplayLevel,
   type DisplayLevel,
   type Level,
@@ -62,7 +63,15 @@ export function buildGymView(gym: GymSummary, rows: ZoneStatusRow[], now = Date.
     .filter((r) => r.gym_id === gym.id)
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((r) => {
-      const level = zoneDisplayLevel(r.level, r.last_ts, now);
+      const thresholds = { yellow: r.threshold_yellow, red: r.threshold_red };
+      // Level of the displayed (window-averaged) value, using the stored level
+      // as the hysteresis state. Equal to the stored level unless an older
+      // reading was back-filled into the window after it was computed.
+      const current =
+        r.level && r.display_pct !== null
+          ? levelWithHysteresis(Number(r.display_pct), r.level, thresholds)
+          : r.level;
+      const level = zoneDisplayLevel(current, r.last_ts, now);
       return {
         id: r.zone_id,
         name: r.name,
@@ -71,7 +80,7 @@ export function buildGymView(gym: GymSummary, rows: ZoneStatusRow[], now = Date.
         pct: level === "stale" || r.display_pct === null ? null : Number(r.display_pct),
         level,
         lastTs: r.last_ts,
-        thresholds: { yellow: r.threshold_yellow, red: r.threshold_red },
+        thresholds,
       };
     });
   const status = computeGymStatus(

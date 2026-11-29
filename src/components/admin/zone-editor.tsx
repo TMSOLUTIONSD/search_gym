@@ -215,7 +215,10 @@ export function ZoneEditor({
                 aria-label={t("editor.vertex", { n: i + 1, zone: current.name || "…" })}
                 className="cursor-grab outline-none focus:stroke-black"
                 onClick={(e) => e.stopPropagation()}
-                onDoubleClick={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => {
+                  // While drawing, a double click on the last point closes the polygon.
+                  if (!current.drawing) e.stopPropagation();
+                }}
                 onPointerDown={(e) => {
                   e.stopPropagation();
                   (e.target as Element).setPointerCapture(e.pointerId);

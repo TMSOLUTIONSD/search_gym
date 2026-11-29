@@ -12,6 +12,69 @@
   },
   "Home": {
     "title": "Find a gym",
-    "skeletonNotice": "Skeleton deployed. Gyms will appear here."
+    "skeletonNotice": "Pick a gym to see how busy it is."
+  },
+  "Common": {
+    "close": "Close",
+    "retry": "Try again",
+    "back": "Back to home",
+    "percent": "{value}%"
+  },
+  "Level": {
+    "green": "Low occupancy",
+    "yellow": "Moderate occupancy",
+    "red": "High occupancy",
+    "stale": "No recent data",
+    "withRange": "{label} ({min}–{max}%)",
+    "legendGreen": "Green",
+    "legendYellow": "Yellow",
+    "legendRed": "Red",
+    "legendRange": "{color}: {min}–{max}%",
+    "legendTitle": "Level legend"
+  },
+  "ZoneKind": {
+    "chest_back": "Chest & back",
+    "legs": "Legs",
+    "arms": "Arms",
+    "core_cardio": "Core & cardio",
+    "cardio": "Cardio",
+    "free_weights": "Free weights",
+    "functional": "Functional",
+    "machines": "Machines"
+  },
+  "Gym": {
+    "activeBadge": "Active gym · {city}",
+    "directions": "Directions",
+    "directionsAria": "Directions to {name} (opens Google Maps)",
+    "frequency": "Data frequency: every 5 minutes",
+    "nextUpdate": "Next update in:",
+    "updating": "Updating…",
+    "refreshNow": "Refresh now",
+    "refreshError": "Could not refresh.",
+    "changeGym": "Change gym ({count})",
+    "chooseGym": "Choose a gym",
+    "filterPlaceholder": "Filter by name or area",
+    "noMatches": "No gym matches.",
+    "favorites": "Favourites",
+    "allGyms": "All gyms",
+    "current": "Current",
+    "overall": "Overall occupancy: {value}",
+    "overallUnknown": "Overall occupancy: no data",
+    "estimatedAgo": "Estimated data · updated {ago}",
+    "estimatedNone": "Estimated data · no recent readings",
+    "favoriteAdd": "Add {name} to favourites",
+    "favoriteRemove": "Remove {name} from favourites",
+    "notFoundTitle": "Gym not found",
+    "notFoundText": "It may no longer be active, or the link is wrong.",
+    "errorTitle": "Could not load the data",
+    "errorText": "Please try again in a few seconds."
+  },
+  "Zones": {
+    "title": "Training areas",
+    "subtitle": "Estimated occupancy level per area",
+    "sector": "Sector {n}",
+    "occupied": "{value} full",
+    "barLabel": "Estimated occupancy of {zone}",
+    "empty": "This gym has no areas configured yet."
   }
 }

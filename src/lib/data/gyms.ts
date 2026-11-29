@@ -144,3 +144,44 @@ export const getGymView = cache(async (slug: string): Promise<GymView | null> =>
   await catchUpOnRead(db, [gym.id]);
   return buildGymView(gym, await zoneStatusFor([gym.id]));
 });
+
+/** Light gym entry for lists, selectors and the map. */
+export interface GymListItem extends GymSummary {
+  distanceM: number | null;
+  pct: number | null;
+  level: GymView["level"];
+}
+
+export interface ListGymsParams {
+  q?: string;
+  lat?: number;
+  lng?: number;
+  radiusM?: number;
+}
+
+/** Active gyms that have data, with their overall level. Runs the catch-up first. */
+export const listGyms = cache(async (params: ListGymsParams = {}): Promise<GymListItem[]> => {
+  const db = createAdminClient();
+  await catchUpOnRead(db);
+  const { data, error } = await db.rpc("search_gyms", {
+    q: params.q ?? null,
+    lat: params.lat ?? null,
+    lng: params.lng ?? null,
+    radius_m: params.radiusM ?? null,
+  });
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as (Record<string, unknown> & { distance_m: number | null })[];
+  if (rows.length === 0) return [];
+  const statuses = await zoneStatusFor(rows.map((r) => r.id as string));
+  const now = Date.now();
+  return rows.map((r) => {
+    const view = buildGymView(toSummary(r), statuses, now);
+    return {
+      id: view.id, slug: view.slug, name: view.name, address: view.address,
+      city: view.city, district: view.district, lat: view.lat, lng: view.lng,
+      distanceM: r.distance_m === null ? null : Number(r.distance_m),
+      pct: view.pct,
+      level: view.level,
+    };
+  });
+});

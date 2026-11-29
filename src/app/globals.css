@@ -101,16 +101,16 @@
   --border: oklch(0.91 0.01 160);
   --muted-foreground: oklch(0.48 0.01 160);
   /* Occupancy levels (traffic light). Text colours chosen for >= 4.5:1. */
-  --level-green: oklch(0.62 0.17 150);
+  --level-green: oklch(0.53 0.14 150);
   --level-green-soft: oklch(0.95 0.05 150);
   --level-green-ink: oklch(0.38 0.1 150);
   --level-yellow: oklch(0.82 0.17 80);
   --level-yellow-soft: oklch(0.96 0.06 90);
   --level-yellow-ink: oklch(0.38 0.08 60);
-  --level-red: oklch(0.6 0.22 25);
+  --level-red: oklch(0.55 0.21 27);
   --level-red-soft: oklch(0.95 0.04 25);
   --level-red-ink: oklch(0.45 0.18 25);
-  --level-gray: oklch(0.7 0.01 260);
+  --level-gray: oklch(0.6 0.01 260);
   --level-gray-soft: oklch(0.95 0.005 260);
   --level-gray-ink: oklch(0.42 0.01 260);
 }

@@ -12,6 +12,69 @@
   },
   "Home": {
     "title": "Encuentra un gimnasio",
-    "skeletonNotice": "Esqueleto desplegado. Los gimnasios aparecerán aquí."
+    "skeletonNotice": "Elige un gimnasio para ver su ocupación."
+  },
+  "Common": {
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "back": "Volver al inicio",
+    "percent": "{value} %"
+  },
+  "Level": {
+    "green": "Ocupación baja",
+    "yellow": "Ocupación moderada",
+    "red": "Alta ocupación",
+    "stale": "Sin datos recientes",
+    "withRange": "{label} ({min}–{max} %)",
+    "legendGreen": "Verde",
+    "legendYellow": "Amarillo",
+    "legendRed": "Rojo",
+    "legendRange": "{color}: {min}–{max} %",
+    "legendTitle": "Leyenda de niveles"
+  },
+  "ZoneKind": {
+    "chest_back": "Pecho y espalda",
+    "legs": "Pierna",
+    "arms": "Brazos",
+    "core_cardio": "Abdomen y cardio",
+    "cardio": "Cardio",
+    "free_weights": "Peso libre",
+    "functional": "Funcional",
+    "machines": "Máquinas guiadas"
+  },
+  "Gym": {
+    "activeBadge": "Gimnasio activo · {city}",
+    "directions": "Cómo llegar",
+    "directionsAria": "Cómo llegar a {name} (abre Google Maps)",
+    "frequency": "Frecuencia de datos: cada 5 minutos",
+    "nextUpdate": "Próxima actualización en:",
+    "updating": "Actualizando…",
+    "refreshNow": "Actualizar ya",
+    "refreshError": "No se pudo actualizar.",
+    "changeGym": "Cambiar gimnasio ({count})",
+    "chooseGym": "Elige un gimnasio",
+    "filterPlaceholder": "Filtrar por nombre o barrio",
+    "noMatches": "Ningún gimnasio coincide.",
+    "favorites": "Favoritos",
+    "allGyms": "Todos los gimnasios",
+    "current": "Actual",
+    "overall": "Ocupación general: {value}",
+    "overallUnknown": "Ocupación general: sin datos",
+    "estimatedAgo": "Datos estimados · actualizados {ago}",
+    "estimatedNone": "Datos estimados · sin lecturas recientes",
+    "favoriteAdd": "Añadir {name} a favoritos",
+    "favoriteRemove": "Quitar {name} de favoritos",
+    "notFoundTitle": "Gimnasio no encontrado",
+    "notFoundText": "Puede que ya no esté activo o que el enlace sea incorrecto.",
+    "errorTitle": "No se pudieron cargar los datos",
+    "errorText": "Inténtalo de nuevo en unos segundos."
+  },
+  "Zones": {
+    "title": "Zonas de entrenamiento",
+    "subtitle": "Nivel de ocupación estimado por zona",
+    "sector": "Sector {n}",
+    "occupied": "{value} ocupado",
+    "barLabel": "Ocupación estimada de {zone}",
+    "empty": "Este gimnasio aún no tiene zonas configuradas."
   }
 }

@@ -34,6 +34,7 @@ export function GymSwitcher({ gyms, currentSlug }: { gyms: GymListItem[]; curren
     <li key={g.slug}>
       <Link
         href={`/gym/${g.slug}`}
+        prefetch={false}
         onClick={() => setOpen(false)}
         aria-current={g.slug === currentSlug ? "page" : undefined}
         className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none aria-[current=page]:bg-muted"

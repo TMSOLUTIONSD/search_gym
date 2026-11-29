@@ -49,3 +49,6 @@ supabase/.branches
 /test-results
 /playwright-report
 /blob-report
+
+# generated at build time
+/public/maplibre

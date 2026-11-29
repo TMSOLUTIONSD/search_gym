@@ -12,6 +12,7 @@
   },
   "Home": {
     "title": "Encuentra un gimnasio",
+    "subtitle": "Mira lo llenas que están sus zonas antes de ir.",
     "skeletonNotice": "Elige un gimnasio para ver su ocupación."
   },
   "Common": {
@@ -76,5 +77,53 @@
     "occupied": "{value} ocupado",
     "barLabel": "Ocupación estimada de {zone}",
     "empty": "Este gimnasio aún no tiene zonas configuradas."
+  },
+  "Search": {
+    "label": "Buscar gimnasio",
+    "placeholder": "Nombre, barrio o ciudad",
+    "clear": "Borrar búsqueda",
+    "gyms": "Gimnasios",
+    "places": "Barrios y ciudades",
+    "placeIn": "{place} · {kind}",
+    "kindDistrict": "barrio",
+    "kindCity": "ciudad",
+    "noSuggestions": "Sin sugerencias",
+    "suggestionsCount": "{count, plural, =0 {Sin sugerencias} one {# sugerencia} other {# sugerencias}}"
+  },
+  "Near": {
+    "button": "Cerca de mí",
+    "locating": "Buscando tu ubicación…",
+    "active": "Cerca de ti · {radius}",
+    "radius": "Radio",
+    "clear": "Quitar ubicación",
+    "denied": "No hemos podido acceder a tu ubicación. Revisa los permisos del navegador.",
+    "unsupported": "Tu navegador no permite la geolocalización.",
+    "you": "Tu ubicación"
+  },
+  "Map": {
+    "label": "Mapa de gimnasios",
+    "unavailable": "El mapa no está disponible ahora mismo. Puedes usar la lista.",
+    "marker": "{name}: {level}",
+    "openGym": "Ver ocupación",
+    "loading": "Cargando mapa…",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "resetBearing": "Orientar al norte",
+    "toggleAttribution": "Mostrar atribución",
+    "mapFeedback": "Comentarios sobre el mapa",
+    "gestureWindows": "Usa Ctrl + rueda para hacer zoom",
+    "gestureMac": "Usa ⌘ + rueda para hacer zoom",
+    "gestureMobile": "Usa dos dedos para mover el mapa",
+    "popupClose": "Cerrar",
+    "markerTitle": "Marcador"
+  },
+  "List": {
+    "title": "Gimnasios",
+    "count": "{count, plural, =0 {Ningún gimnasio} one {# gimnasio} other {# gimnasios}}",
+    "empty": "No hay gimnasios con datos que coincidan con tu búsqueda.",
+    "emptyNear": "No hay gimnasios con datos en este radio. Prueba a ampliarlo.",
+    "distance": "a {distance}",
+    "error": "No se pudo actualizar la lista.",
+    "favorite": "Favorito"
   }
 }

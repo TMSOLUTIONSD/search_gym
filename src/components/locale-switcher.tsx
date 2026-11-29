@@ -15,10 +15,9 @@ export function LocaleSwitcher() {
   const [isPending, startTransition] = useTransition();
 
   return (
-    <label className="relative inline-flex items-center">
-      <span className="sr-only">{t("language")}</span>
-      <select
-        className="h-8 cursor-pointer appearance-none rounded-lg border bg-card px-2 text-xs font-semibold uppercase disabled:opacity-60"
+    <select
+      aria-label={t("language")}
+      className="h-8 cursor-pointer appearance-none rounded-lg border bg-card px-2 text-xs font-semibold uppercase disabled:opacity-60"
         value={locale}
         disabled={isPending}
         onChange={(e) => {
@@ -35,6 +34,5 @@ export function LocaleSwitcher() {
           </option>
         ))}
       </select>
-    </label>
   );
 }

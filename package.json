@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "seed:history": "tsx scripts/seed-history.ts",
     "db:push": "supabase db push --remote --include-seed",
-    "db:seed-sql": "python3 scripts/generate-seed.py > supabase/seed.sql"
+    "db:seed-sql": "python3 scripts/generate-seed.py > supabase/seed.sql",
+    "create-source": "tsx scripts/create-source.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

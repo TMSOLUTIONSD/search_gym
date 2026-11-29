@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { BarChart3 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePercent } from "@/components/level";
 import { useNow } from "@/hooks/use-now";
@@ -28,6 +28,23 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
   const now = useNow();
   const [day, setDay] = useState<IsoDay>(initialDay);
   const [seriesId, setSeriesId] = useState("gym");
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const local = now === null ? null : localTime(now, data.timezone);
   const today = (local?.isoDay ?? initialDay) as IsoDay;
@@ -54,7 +71,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
   const quiet = hasData ? quietestWindow(series.days[day], open) : null;
 
   return (
-    <section aria-labelledby="peak-title" className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
+    <section ref={sectionRef} aria-labelledby="peak-title" className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
       <h2 id="peak-title" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
         <BarChart3 className="size-6 text-primary" aria-hidden="true" />
         {t("title")}
@@ -111,7 +128,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
           <p className="rounded-xl bg-muted/50 p-6 text-center text-muted-foreground">{t("closed")}</p>
         ) : !hasData ? (
           <p className="rounded-xl bg-muted/50 p-6 text-center text-muted-foreground">{t("noData")}</p>
-        ) : now === null ? (
+        ) : now === null || !visible ? (
           <ChartLoading />
         ) : (
           <PeakChart points={points} currentHour={currentHour} />

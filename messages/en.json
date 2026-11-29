@@ -286,5 +286,13 @@
         "sensor": "Sensor"
       }
     }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "This address does not exist or is no longer available."
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "text": "We could not load this page. Please try again."
   }
 }

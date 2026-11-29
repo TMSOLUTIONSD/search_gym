@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
 import { LEVEL_STYLES, LevelIcon, usePercent } from "@/components/level";
 import { useFavorites } from "@/lib/favorites";
+import { LinkPending } from "@/components/link-pending";
 import type { GymListItem } from "@/lib/data/gyms";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +49,7 @@ export function GymSwitcher({ gyms, currentSlug }: { gyms: GymListItem[]; curren
           <span className="sr-only">{tl(g.level)}</span>
           {g.pct === null ? "—" : pct(g.pct)}
         </span>
+        <LinkPending />
       </Link>
     </li>
   );

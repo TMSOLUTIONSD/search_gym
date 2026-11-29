@@ -286,5 +286,13 @@
         "sensor": "Sensor"
       }
     }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "text": "La dirección no existe o ya no está disponible."
+  },
+  "Error": {
+    "title": "Algo ha fallado",
+    "text": "No hemos podido cargar esta página. Inténtalo de nuevo."
   }
 }

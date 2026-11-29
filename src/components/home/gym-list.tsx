@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronRight, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
+import { LinkPending } from "@/components/link-pending";
 import { useTranslations } from "next-intl";
 import { LevelPill, usePercent } from "@/components/level";
 import { Link } from "@/i18n/navigation";
@@ -44,7 +45,7 @@ export function GymList({ gyms, emptyText }: { gyms: GymListItem[]; emptyText: s
               <span className="sr-only">{tl(g.level)}: </span>
               {g.pct === null ? "—" : pct(g.pct)}
             </LevelPill>
-            <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <LinkPending />
           </Link>
         </li>
       ))}

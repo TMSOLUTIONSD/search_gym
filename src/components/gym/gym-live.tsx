@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNow } from "@/hooks/use-now";
-import { getBrowserSupabase } from "@/lib/supabase/browser";
 import type { GymListItem, GymView } from "@/lib/data/gyms";
 import { GymSummaryCard } from "./gym-summary-card";
 import { ZoneCard } from "./zone-card";
@@ -64,25 +63,35 @@ export function GymLive({ initial, gyms }: { initial: GymView; gyms: GymListItem
   }, [nextMs, attempt, refresh]);
 
   // Realtime: a new reading for one of our zones (from any tab or source).
+  // supabase-js is loaded lazily, after the page is interactive.
   const zoneIds = gym.zones.map((z) => z.id).join(",");
   useEffect(() => {
-    const supabase = getBrowserSupabase();
-    if (!supabase || !zoneIds) return;
+    if (!zoneIds) return;
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
     let debounce: number | undefined;
-    const channel = supabase
-      .channel(`gym-${initial.id}`)
-      .on(
-        "postgres_changes",
-        { event: "INSERT", schema: "public", table: "zone_readings", filter: `zone_id=in.(${zoneIds})` },
-        () => {
-          window.clearTimeout(debounce);
-          debounce = window.setTimeout(refresh, 1200);
-        },
-      )
-      .subscribe();
+    const start = window.setTimeout(async () => {
+      const { getBrowserSupabase } = await import("@/lib/supabase/browser");
+      const supabase = getBrowserSupabase();
+      if (!supabase || cancelled) return;
+      const channel = supabase
+        .channel(`gym-${initial.id}`)
+        .on(
+          "postgres_changes",
+          { event: "INSERT", schema: "public", table: "zone_readings", filter: `zone_id=in.(${zoneIds})` },
+          () => {
+            window.clearTimeout(debounce);
+            debounce = window.setTimeout(refresh, 1200);
+          },
+        )
+        .subscribe();
+      cleanup = () => void supabase.removeChannel(channel);
+    }, 1500);
     return () => {
+      cancelled = true;
+      window.clearTimeout(start);
       window.clearTimeout(debounce);
-      void supabase.removeChannel(channel);
+      cleanup?.();
     };
   }, [initial.id, zoneIds, refresh]);
 

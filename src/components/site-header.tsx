@@ -11,9 +11,10 @@ export async function SiteHeader({ children }: { children?: React.ReactNode }) {
         <div className="flex items-center justify-between gap-2">
           <LiveClock liveLabel={t("live")} />
           <div className="flex shrink-0 items-center gap-2">
-            <Link href="/" className="text-right leading-tight" aria-label={t("home")}>
+            <Link href="/" className="text-right leading-tight">
               <span className="block text-xs font-extrabold tracking-wide whitespace-nowrap min-[400px]:text-sm">{t("brand")}</span>
               <span className="block text-[0.7rem] font-semibold tracking-wide text-primary">{t("city")}</span>
+              <span className="sr-only"> · {t("home")}</span>
             </Link>
             <LocaleSwitcher />
           </div>

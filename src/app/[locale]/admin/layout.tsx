@@ -9,13 +9,14 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function AdminLayout({ children }: LayoutProps<"/[locale]/admin">) {
   const t = await getTranslations("Admin");
+  const th = await getTranslations("Header");
   const admin = await getAdmin();
   return (
     <>
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link href="/admin" className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-wide">SEARCH GYM</span>
+            <span className="block text-sm font-extrabold tracking-wide">{th("brand")}</span>
             <span className="block text-xs font-semibold text-primary">{t("title")}</span>
           </Link>
           <div className="flex items-center gap-3 text-sm">

@@ -30,8 +30,17 @@ export async function GET() {
     const supabase = createAdminClient();
     const { error: pingError } = await supabase
       .from("gyms")
-      .select("id", { head: true, count: "exact" });
-    if (pingError) throw new Error(pingError.message);
+      .select("id")
+      .limit(1);
+    if (pingError) {
+      // PGRST205 / 42P01: the database answered but migrations are not applied.
+      if (pingError.code === "PGRST205" || pingError.code === "42P01") {
+        body.status = "degraded";
+        body.database = { ok: true, latency_ms: Date.now() - startedAt, error: "schema not migrated" };
+        return NextResponse.json(body, { headers: { "Cache-Control": "no-store" } });
+      }
+      throw new Error(pingError.message);
+    }
     body.database = { ok: true, latency_ms: Date.now() - startedAt };
 
     const { data, error } = await supabase

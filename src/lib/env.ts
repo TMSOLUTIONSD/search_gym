@@ -6,7 +6,10 @@
 export function publicEnv() {
   return {
     supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+    supabaseAnonKey:
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+      "",
     mapTilerKey: process.env.NEXT_PUBLIC_MAPTILER_KEY ?? "",
   };
 }
@@ -21,6 +24,14 @@ export function requireEnv(name: string): string {
   if (!value) {
     throw new Error(`Missing required environment variable: ${name}`);
   }
+  return value;
+}
+
+/** Server-only secret key (new `sb_secret_…` or legacy service_role JWT). */
+export function supabaseSecretKey(): string {
+  const value =
+    process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!value) throw new Error("Missing SUPABASE_SECRET_KEY");
   return value;
 }
 

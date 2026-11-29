@@ -87,22 +87,28 @@ export async function ingestReadings(
     }
   }
 
-  // 4. Compute occupancy + level per zone in chronological order.
+  // 4. Compute occupancy + level per zone in chronological order. History
+  //    needed for the window average and hysteresis is fetched in parallel.
+  const perZone = await Promise.all(
+    zoneIds.map(async (zoneId) => {
+      const own = readings
+        .filter((r) => r.zone_id === zoneId)
+        .map((r) => ({ ...r, ms: Date.parse(r.ts) }))
+        .sort((a, b) => a.ms - b.ms);
+      const minMs = own[0].ms;
+      const maxMs = own[own.length - 1].ms;
+      const [previous, existing] = await Promise.all([
+        latestLevelBefore(db, zoneId, minMs),
+        storedPoints(db, zoneId, minMs - DISPLAY_WINDOW_MS, maxMs),
+      ]);
+      return { zoneId, own, previous, existing };
+    }),
+  );
+
   const rows: Record<string, unknown>[] = [];
   let duplicates = 0;
-  for (const zoneId of zoneIds) {
+  for (const { zoneId, own, previous, existing } of perZone) {
     const zone = zoneById.get(zoneId)!;
-    const own = readings
-      .filter((r) => r.zone_id === zoneId)
-      .map((r) => ({ ...r, ms: Date.parse(r.ts) }))
-      .sort((a, b) => a.ms - b.ms);
-    const minMs = own[0].ms;
-    const maxMs = own[own.length - 1].ms;
-
-    const [previous, existing] = await Promise.all([
-      latestLevelBefore(db, zoneId, minMs),
-      storedPoints(db, zoneId, minMs - DISPLAY_WINDOW_MS, maxMs),
-    ]);
     const existingByTs = new Map(existing.map((p) => [p.ts, p]));
     const points = [...existing];
     let prevLevel: Level | null = previous;

@@ -83,32 +83,34 @@ export async function runSimulator(db: SupabaseClient, opts: RunOptions): Promis
     if (zoneError) throw new Error(zoneError.message);
     const zones = zoneData as ZoneRow[];
 
-    let slots = 0;
-    let inserted = 0;
-    let duplicates = 0;
-    for (const source of sources) {
-      const readings = [];
-      for (const zone of zones.filter((z) => z.gym_id === source.gym_id)) {
-        const last = lastByZone.get(zone.id) ?? null;
-        const from = Math.max(last ?? -Infinity, currentSlot - maxCatchUp);
-        const due = slotsBetween(from, currentSlot);
-        if (due.length === 0) continue;
-        const simZone: SimulatedZone = {
-          id: zone.id,
-          kind: zone.kind,
-          capacity: zone.capacity,
-          correctionFactor: Number(zone.correction_factor),
-          timezone: source.gyms!.timezone,
-          openingHours: source.gyms!.opening_hours,
-        };
-        readings.push(...(await new SimulatedConnector(source.id, [simZone], due, opts.seed).collect()));
-        slots += due.length;
-      }
-      if (readings.length === 0) continue;
-      const result = await ingestReadings(db, source.id, readings, now);
-      inserted += result.inserted;
-      duplicates += result.duplicates;
-    }
+    const perGym = await Promise.all(
+      sources.map(async (source) => {
+        const readings = [];
+        let slots = 0;
+        for (const zone of zones.filter((z) => z.gym_id === source.gym_id)) {
+          const last = lastByZone.get(zone.id) ?? null;
+          const from = Math.max(last ?? -Infinity, currentSlot - maxCatchUp);
+          const due = slotsBetween(from, currentSlot);
+          if (due.length === 0) continue;
+          const simZone: SimulatedZone = {
+            id: zone.id,
+            kind: zone.kind,
+            capacity: zone.capacity,
+            correctionFactor: Number(zone.correction_factor),
+            timezone: source.gyms!.timezone,
+            openingHours: source.gyms!.opening_hours,
+          };
+          readings.push(...(await new SimulatedConnector(source.id, [simZone], due, opts.seed).collect()));
+          slots += due.length;
+        }
+        if (readings.length === 0) return { slots, inserted: 0, duplicates: 0 };
+        const result = await ingestReadings(db, source.id, readings, now);
+        return { slots, inserted: result.inserted, duplicates: result.duplicates };
+      }),
+    );
+    const slots = perGym.reduce((s, g) => s + g.slots, 0);
+    const inserted = perGym.reduce((s, g) => s + g.inserted, 0);
+    const duplicates = perGym.reduce((s, g) => s + g.duplicates, 0);
     return { status: "generated", slots, inserted, duplicates };
   } finally {
     await db.rpc("release_lock", { lock_name: LOCK_NAME });

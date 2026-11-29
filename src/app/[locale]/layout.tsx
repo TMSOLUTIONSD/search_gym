@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,8 +7,9 @@ import { pickMessages, PUBLIC_NAMESPACES } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const sans = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-sans-face", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin", "cyrillic"], variable: "--font-mono-face", display: "swap" });
+// `subsets` only decides what is preloaded: Cyrillic still loads on demand
+// (unicode-range) for Russian. Monospace digits use the system font.
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans-face", display: "swap" });
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -30,7 +31,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const messages = pickMessages(await getMessages(), PUBLIC_NAMESPACES);
 
   return (
-    <html lang={locale} className={`${sans.variable} ${mono.variable} h-full antialiased`}>
+    <html lang={locale} className={`${sans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>

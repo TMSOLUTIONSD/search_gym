@@ -32,6 +32,8 @@ export function GymSummaryCard({ gym, gyms, now, remainingMs, refreshing, refres
   const styles = LEVEL_STYLES[gym.level];
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${gym.lat},${gym.lng}`;
   const waiting = remainingMs !== null && remainingMs <= 0;
+  // With stale data (e.g. the source is off) there is no "next update" to count down to.
+  const stale = gym.level === "stale";
 
   return (
     <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="gym-name">
@@ -73,7 +75,7 @@ export function GymSummaryCard({ gym, gyms, now, remainingMs, refreshing, refres
           <span className="size-2 rounded-full bg-level-green" aria-hidden="true" />
           {t("nextUpdate")}
           <span className="font-mono font-semibold text-foreground tabular-nums" suppressHydrationWarning>
-            {remainingMs === null ? "–:––" : waiting ? t("updating") : formatCountdown(remainingMs)}
+            {stale ? "—" : remainingMs === null ? "–:––" : waiting ? t("updating") : formatCountdown(remainingMs)}
           </span>
         </span>
         <button

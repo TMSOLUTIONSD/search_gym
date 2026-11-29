@@ -29,7 +29,7 @@ test("search → gym page → zones, levels and peak hours (es)", async ({ page 
   await expect(page.getByText(/Ocupación general: /)).toBeVisible();
   await expect(page.getByText(/^Datos estimados · /)).toBeVisible();
   await expect(page.getByRole("link", { name: /Cómo llegar/ })).toHaveAttribute("href", /google\.com\/maps/);
-  await expect(page.locator("[aria-live] .font-mono")).toHaveText(/^\d:\d\d$|Actualizando/);
+  await expect(page.locator("[aria-live] .font-mono")).toHaveText(/^\d:\d\d$|Actualizando|—/);
 
   // Zone cards: sector label, progress bar and a level text (never colour alone).
   const zones = page.locator("article");

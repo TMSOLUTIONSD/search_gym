@@ -91,8 +91,8 @@ export function GymSummaryCard({ gym, gyms, now, remainingMs, refreshing, refres
 
       {/* Updates, directions, switch gym */}
       <section className="metal-card overflow-hidden rounded-[1.375rem]">
-        <div className="flex items-center justify-between gap-3 px-4 py-3.5">
-          <div className="min-w-0" aria-live="polite">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+          <div className="min-w-0 flex-1 basis-52" aria-live="polite">
             <p className="flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
               <RefreshCw className={cn("size-3.5 shrink-0", refreshing && "animate-spin")} aria-hidden="true" />
               {t("frequency")}

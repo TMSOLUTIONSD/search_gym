@@ -187,7 +187,8 @@ export function OccupancyRing({
           </>
         )}
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track ?? colors.track} strokeWidth={stroke} />
-        <circle
+        {/* No arc at 0 % (a round cap would draw a stray dot). */}
+        {value > 0 && <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -198,7 +199,7 @@ export function OccupancyRing({
           strokeDasharray={`${(c * value) / 100} ${c}`}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
           className="transition-[stroke-dasharray,stroke] duration-700 ease-out"
-        />
+        />}
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">{children}</span>
     </span>

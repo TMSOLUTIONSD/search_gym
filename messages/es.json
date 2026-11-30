@@ -4,8 +4,8 @@
     "description": "Consulta lo llenas que están las zonas de tu gimnasio antes de ir."
   },
   "Header": {
-    "brand": "SEARCH GYM",
-    "city": "CARTAGENA",
+    "brand": "Search Gym",
+    "city": "Cartagena",
     "live": "En vivo",
     "language": "Idioma",
     "home": "Inicio"
@@ -31,6 +31,7 @@
     "legendYellow": "Amarillo",
     "legendRed": "Rojo",
     "legendRange": "{color}: {min}–{max} %",
+    "legendRangeShort": "{min}–{max} %",
     "legendTitle": "Leyenda de niveles"
   },
   "ZoneKind": {

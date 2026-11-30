@@ -120,14 +120,16 @@ export function GymLive({ initial, gyms }: { initial: GymView; gyms: GymListItem
       />
 
       <section aria-labelledby="zones-title">
-        <h2 id="zones-title" className="text-2xl font-bold tracking-tight">
-          {tz("title")}
-        </h2>
-        <p className="mt-1 text-muted-foreground">{tz("subtitle")}</p>
+        <div className="px-1">
+          <h2 id="zones-title" className="font-heading text-[1.375rem] font-bold tracking-tight">
+            {tz("title")}
+          </h2>
+          <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">{tz("subtitle")}</p>
+        </div>
         {gym.zones.length === 0 ? (
-          <p className="mt-4 rounded-2xl border bg-card p-5 text-muted-foreground">{tz("empty")}</p>
+          <p className="metal-card mt-3 rounded-[1.375rem] p-5 text-muted-foreground">{tz("empty")}</p>
         ) : (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {gym.zones.map((zone, i) => (
               <ZoneCard key={zone.id} zone={zone} index={i} />
             ))}

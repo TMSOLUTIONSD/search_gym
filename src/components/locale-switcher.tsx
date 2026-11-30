@@ -17,7 +17,7 @@ export function LocaleSwitcher() {
   return (
     <select
       aria-label={t("language")}
-      className="h-8 cursor-pointer appearance-none rounded-lg border bg-card px-2 text-xs font-semibold uppercase disabled:opacity-60"
+      className="h-8 min-w-11 cursor-pointer appearance-none rounded-full border-0 bg-secondary px-3 text-center text-[0.8125rem] font-semibold uppercase focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-60"
         value={locale}
         disabled={isPending}
         onChange={(e) => {

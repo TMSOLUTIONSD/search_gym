@@ -111,7 +111,7 @@ export function SearchBox({
             setActive(-1);
           }
         }}
-        className="h-12 w-full rounded-xl border bg-card pr-11 pl-11 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden"
+        className="inset-well h-12 w-full rounded-xl border-0 pr-11 pl-11 text-[1.0625rem] outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
         <button
@@ -132,7 +132,7 @@ export function SearchBox({
         role="listbox"
         aria-label={t("label")}
         hidden={!expanded}
-        className="absolute inset-x-0 top-full z-40 mt-1 max-h-80 overflow-y-auto rounded-xl border bg-popover p-1 shadow-lg"
+        className="metal-card absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-2xl p-1.5"
       >
         {options.map((o, i) => (
           <li

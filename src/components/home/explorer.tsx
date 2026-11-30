@@ -120,14 +120,14 @@ export function Explorer({ initialGyms }: { initialGyms: GymListItem[] }) {
       <div className="flex flex-wrap items-center gap-2">
         {geo.status === "ready" ? (
           <>
-            <span className="inline-flex h-9 items-center gap-2 rounded-full border border-primary/30 bg-level-green-soft px-3 text-sm font-medium text-level-green-ink">
+            <span className="btn-gloss inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[0.9375rem] font-semibold">
               <LocateFixed className="size-4" aria-hidden="true" />
               {t("active", { radius: distance(radiusKm * 1000) })}
               <button
                 type="button"
                 onClick={() => setGeo({ status: "idle" })}
                 aria-label={t("clear")}
-                className="-mr-1 rounded-full p-0.5 hover:bg-black/5"
+                className="-mr-1 rounded-full p-0.5 hover:bg-white/20"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -137,7 +137,7 @@ export function Explorer({ initialGyms }: { initialGyms: GymListItem[] }) {
               <select
                 value={radiusKm}
                 onChange={(e) => setRadiusKm(Number(e.target.value))}
-                className="h-9 rounded-lg border bg-card px-2 text-sm text-foreground"
+                className="h-9 rounded-full border-0 bg-card px-3 text-[0.9375rem] font-semibold text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
               >
                 {RADII_KM.map((r) => (
                   <option key={r} value={r}>
@@ -152,12 +152,12 @@ export function Explorer({ initialGyms }: { initialGyms: GymListItem[] }) {
             type="button"
             onClick={locate}
             disabled={geo.status === "locating"}
-            className="inline-flex h-9 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium shadow-xs hover:bg-muted disabled:opacity-60"
+            className="btn-gloss inline-flex h-9 items-center gap-2 rounded-full px-4 text-[0.9375rem] font-semibold transition-[filter] hover:brightness-110 disabled:opacity-60"
           >
             {geo.status === "locating" ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             ) : (
-              <LocateFixed className="size-4 text-primary" aria-hidden="true" />
+              <LocateFixed className="size-4" aria-hidden="true" />
             )}
             {geo.status === "locating" ? t("locating") : t("button")}
           </button>
@@ -169,16 +169,16 @@ export function Explorer({ initialGyms }: { initialGyms: GymListItem[] }) {
         </p>
       )}
 
-      <div className="h-[42vh] min-h-64 max-h-[480px]">
+      <div className="metal-card h-[42vh] min-h-64 max-h-[480px] overflow-hidden rounded-[1.375rem]">
         <GymMap gyms={gyms} userLocation={near} />
       </div>
 
       <section aria-labelledby="list-title" aria-busy={loading}>
-        <div className="mb-3 flex items-baseline justify-between gap-2">
-          <h2 id="list-title" className="text-xl font-bold">
+        <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
+          <h2 id="list-title" className="font-heading text-[1.375rem] font-bold tracking-tight">
             {tl("title")}
           </h2>
-          <span className={cn("text-sm text-muted-foreground", loading && "opacity-60")} aria-live="polite">
+          <span className={cn("text-[0.9375rem] text-muted-foreground", loading && "opacity-60")} aria-live="polite">
             {tl("count", { count: gyms.length })}
           </span>
         </div>

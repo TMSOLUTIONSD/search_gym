@@ -16,9 +16,9 @@ const DEFAULT_CENTER: [number, number] = [-0.986, 37.605]; // Cartagena
 
 /** Marker colours (CSS variables from globals.css). Shape/text also differ by level. */
 const MARKER: Record<DisplayLevel, { bg: string; fg: string; glyph: string }> = {
-  green: { bg: "var(--level-green)", fg: "#fff", glyph: "✓" },
-  yellow: { bg: "var(--level-yellow)", fg: "var(--level-yellow-ink)", glyph: "!" },
-  red: { bg: "var(--level-red)", fg: "#fff", glyph: "!!" },
+  green: { bg: "var(--level-green)", fg: "#0b3d1d", glyph: "✓" },
+  yellow: { bg: "var(--level-yellow)", fg: "#3d2e00", glyph: "!" },
+  red: { bg: "#d70015", fg: "#fff", glyph: "!!" },
   stale: { bg: "var(--level-gray)", fg: "#fff", glyph: "?" },
 };
 
@@ -90,11 +90,20 @@ export default function GymMap({ gyms, userLocation }: GymMapProps) {
       el.type = "button";
       el.setAttribute("aria-label", label);
       el.title = label;
+      // Apple-Maps-like callout: white pill with level dot (colour + glyph) and the %.
       el.className =
-        "flex size-9 items-center justify-center rounded-full border-2 border-white text-xs font-bold shadow-md transition-transform hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none";
-      el.style.background = style.bg;
-      el.style.color = style.fg;
-      el.textContent = style.glyph;
+        "flex items-center gap-1.5 rounded-xl bg-white py-1 pr-2.5 pl-1 text-[13px] font-bold text-[#1d1d1f] shadow-[0_4px_14px_rgba(0,0,0,0.18)] ring-1 ring-black/5 transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none";
+      const dot = document.createElement("span");
+      dot.setAttribute("aria-hidden", "true");
+      dot.className = "flex size-5 items-center justify-center rounded-full text-[10px] leading-none font-extrabold";
+      dot.style.background = style.bg;
+      dot.style.color = style.fg;
+      dot.textContent = style.glyph;
+      const value = document.createElement("span");
+      value.setAttribute("aria-hidden", "true");
+      value.className = "tabular-nums";
+      value.textContent = g.pct === null ? "—" : `${Math.round(g.pct)}%`;
+      el.append(dot, value);
 
       const popup = document.createElement("div");
       popup.className = "min-w-40 p-1 font-sans";
@@ -138,11 +147,11 @@ export default function GymMap({ gyms, userLocation }: GymMapProps) {
 
   if (!key || failed) {
     return (
-      <div className="flex h-full items-center justify-center rounded-2xl border bg-muted/50 p-6 text-center text-sm text-muted-foreground">
+      <div className="flex h-full items-center justify-center rounded-[1.25rem] bg-muted/50 p-6 text-center text-sm text-muted-foreground">
         {t("unavailable")}
       </div>
     );
   }
 
-  return <div ref={container} role="region" aria-label={t("label")} className="h-full w-full overflow-hidden rounded-2xl border" />;
+  return <div ref={container} role="region" aria-label={t("label")} className="h-full w-full overflow-hidden rounded-[1.25rem]" />;
 }

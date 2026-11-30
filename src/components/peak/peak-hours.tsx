@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { BarChart3 } from "lucide-react";
+import { Clock } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -71,20 +71,22 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
   const quiet = hasData ? quietestWindow(series.days[day], open) : null;
 
   return (
-    <section ref={sectionRef} aria-labelledby="peak-title" className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
-      <h2 id="peak-title" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-        <BarChart3 className="size-6 text-primary" aria-hidden="true" />
-        {t("title")}
-      </h2>
-      <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>
+    <section ref={sectionRef} aria-labelledby="peak-title">
+      <div className="px-1">
+        <h2 id="peak-title" className="font-heading text-[1.375rem] font-bold tracking-tight">
+          {t("title")}
+        </h2>
+        <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">{t("subtitle")}</p>
+      </div>
 
-      <div className="mt-4 flex flex-col gap-3">
+      <div className="metal-card mt-3 rounded-[1.375rem] p-4 sm:p-5">
+      <div className="flex flex-col gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">
           {t("area")}
           <select
             value={seriesId}
             onChange={(e) => setSeriesId(e.target.value)}
-            className="h-10 rounded-lg border bg-card px-3 text-base font-normal"
+            className="h-10 rounded-xl border-0 bg-secondary px-3 text-base font-medium"
           >
             {data.series.map((s) => (
               <option key={s.id} value={s.id}>
@@ -96,7 +98,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
 
         <fieldset>
           <legend className="mb-1 text-sm font-medium">{t("day")}</legend>
-          <div className="grid grid-cols-7 gap-1" role="radiogroup">
+          <div className="grid grid-cols-7 gap-0.5 rounded-[0.6rem] bg-secondary p-0.5" role="radiogroup">
             {ISO_DAYS.map((d) => (
               <button
                 key={d}
@@ -106,14 +108,16 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
                 aria-label={`${dayName(d, "long")}${d === today ? ` (${t("today")})` : ""}`}
                 onClick={() => setDay(d)}
                 className={cn(
-                  "relative flex h-10 items-center justify-center rounded-lg border text-sm font-medium capitalize transition-colors",
-                  d === day ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+                  "relative flex h-9 items-center justify-center rounded-[0.45rem] text-[0.8125rem] font-medium capitalize transition-all",
+                  d === day
+                    ? "bg-card font-semibold shadow-[0_3px_8px_rgb(0_0_0/0.12),0_0_0_0.5px_rgb(0_0_0/0.04)]"
+                    : "hover:bg-white/50",
                 )}
               >
                 {dayName(d, "short").replace(".", "")}
                 {d === today && (
                   <span
-                    className={cn("absolute bottom-1 size-1 rounded-full", d === day ? "bg-primary-foreground" : "bg-primary")}
+                    className="absolute bottom-1 size-1 rounded-full bg-primary"
                     aria-hidden="true"
                   />
                 )}
@@ -123,7 +127,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
         </fieldset>
       </div>
 
-      <div className="mt-5" role="img" aria-label={t("chartLabel", { series: seriesLabel(series), day: dayName(day, "long") })}>
+      <div className="mt-5 min-w-0 overflow-hidden" role="img" aria-label={t("chartLabel", { series: seriesLabel(series), day: dayName(day, "long") })}>
         {!open ? (
           <p className="rounded-xl bg-muted/50 p-6 text-center text-muted-foreground">{t("closed")}</p>
         ) : !hasData ? (
@@ -136,20 +140,23 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
       </div>
       {currentHour !== null && open && currentHour >= open[0] && currentHour < open[1] && hasData && (
         <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-block size-2.5 rounded-sm bg-[#24529f]" aria-hidden="true" />
+          <span className="inline-block size-2.5 rounded-sm border-[1.5px] border-foreground bg-level-yellow" aria-hidden="true" />
           {t("now")} · {hh(currentHour)}
         </p>
       )}
 
       {quiet && (
-        <p className="mt-4 rounded-xl border border-primary/25 bg-level-green-soft px-4 py-3 font-medium text-level-green-ink">
+        <p className="mt-4 flex items-center gap-3 rounded-2xl bg-level-green-soft px-3.5 py-3 font-semibold text-level-green-ink">
+          <span className="gloss flex size-[30px] shrink-0 items-center justify-center rounded-lg bg-level-green">
+            <Clock className="size-4 text-[#0b3d1d]" aria-hidden="true" />
+          </span>
           {t("quiet", { from: hh(quiet.from), to: hh(quiet.to) })}
         </p>
       )}
 
       {hasData && (
         <details className="mt-4 text-sm">
-          <summary className="cursor-pointer font-medium text-foreground underline underline-offset-4">
+          <summary className="cursor-pointer font-medium text-primary">
             {t("tableToggle")}
           </summary>
           <table className="mt-2 w-full text-left">
@@ -173,6 +180,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
           </table>
         </details>
       )}
+      </div>
     </section>
   );
 }

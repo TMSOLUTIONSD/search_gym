@@ -1,8 +1,8 @@
 "use client";
 
-import { MapPin, RefreshCw } from "lucide-react";
+import { ChevronRight, MapPin, Navigation, RefreshCw } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { LEVEL_STYLES, LevelIcon, LevelLegend, usePercent } from "@/components/level";
+import { LEVEL_STYLES, LevelIcon, LevelLegend, OccupancyRing, usePercent } from "@/components/level";
 import type { GymListItem, GymView } from "@/lib/data/gyms";
 import { cn } from "@/lib/utils";
 import { FavoriteButton } from "./favorite-button";
@@ -36,88 +36,101 @@ export function GymSummaryCard({ gym, gyms, now, remainingMs, refreshing, refres
   const stale = gym.level === "stale";
 
   return (
-    <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="gym-name">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="rounded-full border border-primary/30 bg-level-green-soft px-3 py-1 text-xs font-semibold tracking-wide text-level-green-ink uppercase">
-            {t("activeBadge", { city: gym.city })}
-          </span>
-          <span className="text-sm text-muted-foreground">{gym.district}</span>
+    <div className="flex flex-col gap-4">
+      {/* Title */}
+      <section aria-labelledby="gym-name" className="px-1">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-center gap-x-2 text-[0.8125rem] font-semibold tracking-wide text-primary uppercase">
+              <span>{t("activeBadge", { city: gym.city })}</span>
+              <span className="font-medium tracking-normal text-muted-foreground normal-case">{gym.district}</span>
+            </p>
+            <h1
+              id="gym-name"
+              className="mt-1 font-heading text-[2.125rem] leading-[1.08] font-extrabold tracking-[-0.025em] break-words"
+            >
+              {gym.name}
+            </h1>
+          </div>
+          <FavoriteButton slug={gym.slug} name={gym.name} className="mt-1" />
         </div>
-        <FavoriteButton slug={gym.slug} name={gym.name} />
-      </div>
+        <p className="mt-2 flex items-start gap-1.5 text-[0.9375rem] text-muted-foreground">
+          <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {gym.address}
+        </p>
+      </section>
 
-      <h1 id="gym-name" className="mt-3 text-3xl leading-tight font-bold tracking-tight break-words">
-        {gym.name}
-      </h1>
-      <p className="mt-3 flex items-start gap-2 text-muted-foreground">
-        <MapPin className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-        <span>
-          {gym.address}{" "}
-          <a
-            href={directions}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("directionsAria", { name: gym.name })}
-            className="font-medium whitespace-nowrap text-primary underline underline-offset-4"
-          >
-            {t("directions")}
-          </a>
-        </span>
-      </p>
-
-      <div className="mt-5 flex items-center gap-2 rounded-xl border border-primary/25 bg-level-green-soft px-3 py-2 text-sm font-medium text-level-green-ink">
-        <RefreshCw className={cn("size-4 shrink-0", refreshing && "animate-spin")} aria-hidden="true" />
-        {t("frequency")}
-      </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-sm text-muted-foreground" aria-live="polite">
-        <span className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-level-green" aria-hidden="true" />
-          {t("nextUpdate")}
-          <span className="font-mono font-semibold text-foreground tabular-nums" suppressHydrationWarning>
-            {stale ? "—" : remainingMs === null ? "–:––" : waiting ? t("updating") : formatCountdown(remainingMs)}
+      {/* Overall occupancy */}
+      <section className="metal-dark flex flex-col items-center gap-4 rounded-[1.75rem] px-5 pt-5 pb-5">
+        <p className="w-full text-[0.9375rem] font-semibold">
+          {gym.pct === null ? t("overallUnknown") : t("overall", { value: pct(gym.pct) })}
+        </p>
+        <OccupancyRing level={gym.level} pct={gym.pct} size={208} stroke={22} track="rgb(255 255 255 / 0.1)" bezel>
+          <span className="text-[3.25rem] leading-none font-extrabold tracking-[-0.03em]" aria-hidden="true">
+            {gym.pct === null ? "—" : pct(gym.pct)}
           </span>
-        </span>
-        <button
-          type="button"
-          onClick={onRefresh}
-          disabled={refreshing}
-          className="font-medium text-foreground underline underline-offset-4 disabled:opacity-50"
+        </OccupancyRing>
+        <p
+          className={cn(
+            "gloss flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-base font-bold transition-colors duration-700",
+            styles.solid,
+          )}
         >
-          {t("refreshNow")}
-        </button>
-        {refreshError && <span className="text-level-red-ink">{t("refreshError")}</span>}
-      </div>
-
-      <div className="mt-4">
-        <GymSwitcher gyms={gyms} currentSlug={gym.slug} />
-      </div>
-
-      <hr className="my-6" />
-
-      <p className="text-base font-medium">
-        {gym.pct === null ? t("overallUnknown") : t("overall", { value: pct(gym.pct) })}
-      </p>
-      <p
-        className={cn(
-          "mt-3 flex items-center justify-center gap-3 rounded-2xl border px-4 py-6 text-center text-xl font-bold transition-colors duration-700",
-          styles.solid,
-        )}
-      >
-        <LevelIcon level={gym.level} className="size-6" />
-        {tl(gym.level)}
-      </p>
-
-      <div className="mt-4 rounded-xl border bg-muted/40 p-4">
-        <LevelLegend />
-        <p className="mt-3 text-sm text-muted-foreground" suppressHydrationWarning>
+          <LevelIcon level={gym.level} className="size-5" />
+          {tl(gym.level)}
+        </p>
+        <LevelLegend dark className="w-full" />
+        <p className="w-full text-center text-[0.8125rem] text-white/60" suppressHydrationWarning>
           {gym.lastTs && now
             ? t("estimatedAgo", { ago: format.relativeTime(new Date(gym.lastTs), now) })
             : gym.lastTs
               ? t("estimatedAgo", { ago: "…" })
               : t("estimatedNone")}
         </p>
-      </div>
-    </section>
+      </section>
+
+      {/* Updates, directions, switch gym */}
+      <section className="metal-card overflow-hidden rounded-[1.375rem]">
+        <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+          <div className="min-w-0" aria-live="polite">
+            <p className="flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
+              <RefreshCw className={cn("size-3.5 shrink-0", refreshing && "animate-spin")} aria-hidden="true" />
+              {t("frequency")}
+            </p>
+            <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[0.9375rem]">
+              <span className="text-muted-foreground">{t("nextUpdate")}</span>
+              <span className="font-mono text-[1.375rem] font-bold tabular-nums" suppressHydrationWarning>
+                {stale ? "—" : remainingMs === null ? "–:––" : waiting ? t("updating") : formatCountdown(remainingMs)}
+              </span>
+            </p>
+            {refreshError && <p className="mt-0.5 text-sm text-level-red-ink">{t("refreshError")}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={onRefresh}
+            disabled={refreshing}
+            className="btn-gloss h-9 shrink-0 rounded-full px-4 text-[0.9375rem] font-semibold transition-[filter] hover:brightness-110 disabled:opacity-60"
+          >
+            {t("refreshNow")}
+          </button>
+        </div>
+        <a
+          href={directions}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("directionsAria", { name: gym.name })}
+          className="flex h-[3.25rem] items-center gap-3 border-t border-border/80 px-4 text-[1.0625rem] transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
+        >
+          <span className="gloss flex size-[30px] items-center justify-center rounded-lg bg-[#0a84ff]">
+            <Navigation className="size-4 fill-white text-white" aria-hidden="true" />
+          </span>
+          <span className="flex-1">{t("directions")}</span>
+          <ChevronRight className="size-5 text-[#c7c7cc]" aria-hidden="true" />
+        </a>
+        <div className="border-t border-border/80">
+          <GymSwitcher gyms={gyms} currentSlug={gym.slug} />
+        </div>
+      </section>
+    </div>
   );
 }

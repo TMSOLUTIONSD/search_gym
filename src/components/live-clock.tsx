@@ -2,7 +2,6 @@
 
 import { useFormatter } from "next-intl";
 import { useSyncExternalStore } from "react";
-import { CalendarDays, Clock } from "lucide-react";
 
 function subscribe(onChange: () => void) {
   const id = window.setInterval(onChange, 1000);
@@ -18,26 +17,17 @@ export function LiveClock({ liveLabel }: { liveLabel: string }) {
   const now = seconds === null ? null : new Date(seconds * 1000);
 
   return (
-    <div className="flex min-w-0 items-center gap-1.5 rounded-xl border bg-card px-2.5 py-2 text-sm shadow-xs min-[400px]:gap-2 min-[400px]:px-3">
-      <span className="relative flex size-2.5" aria-hidden="true">
+    <div className="flex h-8 min-w-0 items-center gap-2 rounded-full bg-secondary px-3 text-[0.8125rem] font-semibold">
+      <span className="relative flex size-2" aria-hidden="true">
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-level-green opacity-60" />
-        <span className="relative inline-flex size-2.5 rounded-full bg-level-green" />
+        <span className="relative inline-flex size-2 rounded-full bg-level-green" />
       </span>
       <span className="sr-only">{liveLabel}</span>
-      <CalendarDays className="hidden size-4 text-muted-foreground min-[400px]:block" aria-hidden="true" />
-      <span className="min-w-[5.5ch] whitespace-nowrap">
+      <span className="hidden whitespace-nowrap text-muted-foreground capitalize min-[420px]:inline">
         {now ? format.dateTime(now, { weekday: "short", day: "numeric" }) : "—"}
       </span>
-      <span className="h-4 w-px bg-border" aria-hidden="true" />
-      <Clock className="hidden size-4 text-primary min-[400px]:block" aria-hidden="true" />
-      <time
-        className="font-mono font-semibold tabular-nums tracking-wider"
-        dateTime={now?.toISOString()}
-        suppressHydrationWarning
-      >
-        {now
-          ? format.dateTime(now, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })
-          : "--:--:--"}
+      <time className="tabular-nums" dateTime={now?.toISOString()} suppressHydrationWarning>
+        {now ? format.dateTime(now, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : "--:--:--"}
       </time>
     </div>
   );

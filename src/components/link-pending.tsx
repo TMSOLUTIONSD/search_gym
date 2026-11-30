@@ -9,6 +9,6 @@ export function LinkPending() {
   return pending ? (
     <Loader2 className="size-4 shrink-0 animate-spin text-primary" aria-hidden="true" />
   ) : (
-    <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <ChevronRight className="size-5 shrink-0 text-[#c7c7cc]" aria-hidden="true" />
   );
 }

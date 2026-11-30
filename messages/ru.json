@@ -4,8 +4,8 @@
     "description": "Узнайте, насколько заполнены зоны вашего спортзала, прежде чем идти."
   },
   "Header": {
-    "brand": "SEARCH GYM",
-    "city": "КАРТАХЕНА",
+    "brand": "Search Gym",
+    "city": "Картахена",
     "live": "В эфире",
     "language": "Язык",
     "home": "Главная"
@@ -31,6 +31,7 @@
     "legendYellow": "Жёлтый",
     "legendRed": "Красный",
     "legendRange": "{color}: {min}–{max} %",
+    "legendRangeShort": "{min}–{max} %",
     "legendTitle": "Обозначения уровней"
   },
   "ZoneKind": {

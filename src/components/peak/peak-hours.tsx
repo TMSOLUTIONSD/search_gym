@@ -135,7 +135,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
         ) : now === null || !visible ? (
           <ChartLoading />
         ) : (
-          <PeakChart points={points} currentHour={currentHour} />
+          <PeakChart points={points} currentHour={currentHour} thresholds={series.thresholds} />
         )}
       </div>
       {currentHour !== null && open && currentHour >= open[0] && currentHour < open[1] && hasData && (

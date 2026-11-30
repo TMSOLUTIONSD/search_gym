@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useTranslations } from "next-intl";
-import { rawLevel } from "@/lib/levels";
+import { rawLevel, type Thresholds } from "@/lib/levels";
 import { LevelIcon, usePercent } from "@/components/level";
 
 /** Single series → one hue; the current hour is the darker step (validated pair). */
@@ -17,7 +17,16 @@ export interface ChartPoint {
   value: number | null;
 }
 
-export default function PeakChart({ points, currentHour }: { points: ChartPoint[]; currentHour: number | null }) {
+export default function PeakChart({
+  points,
+  currentHour,
+  thresholds,
+}: {
+  points: ChartPoint[];
+  currentHour: number | null;
+  /** Same thresholds as the series' card, so the tooltip never contradicts it. */
+  thresholds: Thresholds;
+}) {
   const t = useTranslations("Peak");
   const tl = useTranslations("Level");
   const pct = usePercent();
@@ -43,14 +52,14 @@ export default function PeakChart({ points, currentHour }: { points: ChartPoint[
           axisLine={{ stroke: GRID }}
           tickLine={false}
         />
-        <ReferenceLine y={31} stroke={GRID} strokeDasharray="4 4" />
-        <ReferenceLine y={70} stroke={GRID} strokeDasharray="4 4" />
+        <ReferenceLine y={thresholds.yellow} stroke={GRID} strokeDasharray="4 4" />
+        <ReferenceLine y={thresholds.red} stroke={GRID} strokeDasharray="4 4" />
         <Tooltip
           cursor={{ fill: "var(--muted)", opacity: 0.6 }}
           content={({ active, payload }) => {
             const p = active ? (payload?.[0]?.payload as ChartPoint | undefined) : undefined;
             if (!p || p.value === null) return null;
-            const level = rawLevel(p.value);
+            const level = rawLevel(p.value, thresholds);
             return (
               <div className="rounded-lg border bg-popover px-3 py-2 text-sm shadow-md">
                 <p className="font-mono font-semibold">{p.label}</p>

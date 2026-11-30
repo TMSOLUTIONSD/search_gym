@@ -47,6 +47,19 @@ describe("quietestWindow", () => {
 });
 
 describe("buildSeries", () => {
+  it("gives each zone its own thresholds and the gym series the defaults", () => {
+    const series = buildSeries(
+      [],
+      [
+        { id: "a", kind: "legs", capacity: 10, sort_order: 1, threshold_yellow: 40, threshold_red: 85 },
+        { id: "b", kind: "arms", capacity: 10, sort_order: 2 },
+      ],
+    );
+    expect(series.find((x) => x.id === "gym")?.thresholds).toEqual({ yellow: 31, red: 70 });
+    expect(series.find((x) => x.id === "a")?.thresholds).toEqual({ yellow: 40, red: 85 });
+    expect(series.find((x) => x.id === "b")?.thresholds).toEqual({ yellow: 31, red: 70 });
+  });
+
   it("returns the gym series first and zones by sort order, with empty days filled", () => {
     const series = buildSeries(
       [

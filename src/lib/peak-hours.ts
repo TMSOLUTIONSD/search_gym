@@ -3,6 +3,7 @@
  * function; missing hours are null and are simply skipped, so gaps in the
  * history never break the chart.
  */
+import { DEFAULT_THRESHOLDS, type Thresholds } from "@/lib/levels";
 import type { OpeningHours } from "@/lib/simulator/simulate";
 
 export type Hourly = (number | null)[]; // 24 slots, local hours 0–23
@@ -14,6 +15,8 @@ export interface PeakSeries {
   id: string;
   kind: string | null;
   sortOrder: number;
+  /** Level thresholds of this series: the zone's own, or the defaults for the whole gym (as on the gym card). */
+  thresholds: Thresholds;
   days: Record<IsoDay, Hourly>;
 }
 
@@ -86,10 +89,16 @@ export interface ZoneDayRow {
 }
 
 /** Builds per-zone series plus the gym series from the SQL rows. */
-export function buildSeries(
-  rows: ZoneDayRow[],
-  zones: { id: string; kind: string; capacity: number; sort_order: number }[],
-): PeakSeries[] {
+export interface PeakZone {
+  id: string;
+  kind: string;
+  capacity: number;
+  sort_order: number;
+  threshold_yellow?: number | null;
+  threshold_red?: number | null;
+}
+
+export function buildSeries(rows: ZoneDayRow[], zones: PeakZone[]): PeakSeries[] {
   const byZone = new Map<string, Record<IsoDay, Hourly>>();
   for (const z of zones) {
     byZone.set(z.id, Object.fromEntries(ISO_DAYS.map((d) => [d, empty()])) as Record<IsoDay, Hourly>);
@@ -106,11 +115,20 @@ export function buildSeries(
     ]),
   ) as Record<IsoDay, Hourly>;
   return [
-    { id: "gym", kind: null, sortOrder: 0, days: gymDays },
+    { id: "gym", kind: null, sortOrder: 0, thresholds: DEFAULT_THRESHOLDS, days: gymDays },
     ...zones
       .slice()
       .sort((a, b) => a.sort_order - b.sort_order)
-      .map((z) => ({ id: z.id, kind: z.kind, sortOrder: z.sort_order, days: byZone.get(z.id)! })),
+      .map((z) => ({
+        id: z.id,
+        kind: z.kind,
+        sortOrder: z.sort_order,
+        thresholds: {
+          yellow: z.threshold_yellow ?? DEFAULT_THRESHOLDS.yellow,
+          red: z.threshold_red ?? DEFAULT_THRESHOLDS.red,
+        },
+        days: byZone.get(z.id)!,
+      })),
   ];
 }
 

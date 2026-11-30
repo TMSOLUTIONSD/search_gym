@@ -140,7 +140,7 @@ export function PeakHours({ data, initialDay }: { data: PeakHoursData; initialDa
       </div>
       {currentHour !== null && open && currentHour >= open[0] && currentHour < open[1] && hasData && (
         <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-block size-2.5 rounded-sm border-[1.5px] border-foreground bg-level-yellow" aria-hidden="true" />
+          <span className="inline-block size-2.5 rounded-sm bg-[#24529f]" aria-hidden="true" />
           {t("now")} · {hh(currentHour)}
         </p>
       )}

@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import { rawLevel } from "@/lib/levels";
 import { LevelIcon, usePercent } from "@/components/level";
 
-/** Bars take the traffic-light colour of their level; the current hour is full strength. */
-// SVG fill/stroke attributes do not resolve CSS variables: same values as globals.css.
-const LEVEL_FILL = { green: "#34c759", yellow: "#ffcc00", red: "#ff3b30" } as const;
+/** Single series → one hue; the current hour is the darker step (validated pair). */
+const BAR = "#5b86c9";
+const BAR_NOW = "#24529f";
 const INK_MUTED = "var(--muted-foreground)";
 const GRID = "var(--border)";
 
@@ -64,13 +64,7 @@ export default function PeakChart({ points, currentHour }: { points: ChartPoint[
         />
         <Bar dataKey="value" radius={[5, 5, 2, 2]} isAnimationActive animationDuration={400} minPointSize={2}>
           {points.map((p) => (
-            <Cell
-              key={p.hour}
-              fill={p.value === null ? "#efeff4" : LEVEL_FILL[rawLevel(p.value)]}
-              fillOpacity={currentHour === null || p.hour === currentHour ? 1 : 0.45}
-              stroke={p.hour === currentHour ? "#1d1d1f" : "none"}
-              strokeWidth={p.hour === currentHour ? 1.5 : 0}
-            />
+            <Cell key={p.hour} fill={p.hour === currentHour ? BAR_NOW : BAR} />
           ))}
         </Bar>
       </BarChart>
